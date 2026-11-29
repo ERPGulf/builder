@@ -22,7 +22,11 @@
   "materials_delivered_to_site",
   "activities_in_progress",
   "activities_planned_for_the_next_day",
-  "issues"
+  "issues",
+  "photos_section",
+  "add_photos",
+  "site_photos",
+  "photo_preview"
  ],
  "fields": [
   {
@@ -124,12 +128,33 @@
    "fieldtype": "Table",
    "label": "Subcontractor Manpower",
    "options": "Subcontractor Manpower"
+  },
+  {
+   "fieldname": "photos_section",
+   "fieldtype": "Section Break",
+   "label": "Site Photos"
+  },
+  {
+   "fieldname": "add_photos",
+   "fieldtype": "Button",
+   "label": "Add Photos"
+  },
+  {
+   "fieldname": "site_photos",
+   "fieldtype": "Table",
+   "label": "Site Photos",
+   "options": "Project Progress Photo"
+  },
+  {
+   "fieldname": "photo_preview",
+   "fieldtype": "HTML",
+   "label": "Photo Preview"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-05-18 10:56:10.857397",
+ "modified": "2026-11-29 16:40:00.000000",
  "modified_by": "Administrator",
  "module": "Builder ERPGulf",
  "name": "Project Progress",
