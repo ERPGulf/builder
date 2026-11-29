@@ -5,7 +5,6 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 
-
 # class-based version
 class ProjectProgress(Document):
     def validate(self):
