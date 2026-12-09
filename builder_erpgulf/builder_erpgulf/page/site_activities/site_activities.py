@@ -76,6 +76,7 @@ def get_project_activities(project=None):
 
     today_date = getdate(today())
 
+
     # ----------------------------------------
     # ✅ GET PROJECT DOC (ALL CHILD TABLES)
     # ----------------------------------------
@@ -93,7 +94,7 @@ def get_project_activities(project=None):
         filters={"project": project, "is_group": 1},
         fields=[
             "name", "subject", "exp_start_date",
-            "exp_end_date", "progress", "description","custom_location" 
+            "exp_end_date", "progress", "description","custom_location"
         ],
         order_by="creation asc"
     )
@@ -107,7 +108,7 @@ def get_project_activities(project=None):
             filters={"project": project, "parent_task": parent.name},
             fields=[
                 "name", "subject", "exp_start_date",
-                "exp_end_date", "progress", "description","custom_location" 
+                "exp_end_date", "progress", "description","custom_location"
             ],
             order_by="creation asc"
         )
