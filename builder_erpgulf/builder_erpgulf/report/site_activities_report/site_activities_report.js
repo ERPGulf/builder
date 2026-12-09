@@ -387,6 +387,46 @@ frappe.query_reports["Site Activities Report"] = {
         }
 
         /* =========================
+           SITE PHOTOS
+        ==========================*/
+        #dcr-container .tr-photos > td{
+            padding: 10px;
+            background: #fff;
+        }
+
+        #dcr-container .photo-grid{
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        #dcr-container .photo-card{
+            border: 1px solid #444;
+            padding: 6px;
+            text-align: center;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        #dcr-container .photo-card img{
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            display: block;
+            background: #fafafa;
+        }
+
+        #dcr-container .photo-meta{
+            margin-top: 6px;
+            font-size: 11px;
+            text-align: left;
+        }
+
+        #dcr-container .photo-meta .photo-area{
+            font-weight: bold;
+        }
+
+        /* =========================
            PRINT
         ==========================*/
         @media print {
@@ -500,6 +540,10 @@ frappe.query_reports["Site Activities Report"] = {
                 : "&ndash;";
 
         const num = (row, k) => parseFloat(row[k] || 0) || 0;
+
+        const esc = s => String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
         function cb(checked) {
             return `<span class="cb-box${checked ? " checked" : ""}"></span>`;
@@ -848,6 +892,41 @@ frappe.query_reports["Site Activities Report"] = {
                 html += `
                 <tr class="tr-empty">
                     <td colspan="${MAX_COLS}">No issues</td>
+                </tr>`;
+                return;
+            }
+
+            if (s === "PHOTOS_HEADER") {
+                html += `
+                <tr class="tr-section">
+                    <td colspan="${MAX_COLS}">Site Photos</td>
+                </tr>`;
+                const photos = data.filter(r => r.section === "PHOTO");
+                if (photos.length) {
+                    html += `
+                <tr class="tr-photos">
+                    <td colspan="${MAX_COLS}">
+                        <div class="photo-grid">
+                            ${photos.map(p => `
+                            <div class="photo-card">
+                                <img src="${esc(p.image)}" alt="${esc(p.caption || p.area || "Site Photo")}" />
+                                ${(p.area || p.caption) ? `
+                                <div class="photo-meta">
+                                    ${p.area ? `<div class="photo-area">${esc(p.area)}</div>` : ""}
+                                    ${p.caption ? `<div>${esc(p.caption)}</div>` : ""}
+                                </div>` : ""}
+                            </div>`).join("")}
+                        </div>
+                    </td>
+                </tr>`;
+                }
+                return;
+            }
+
+            if (s === "PHOTOS_EMPTY") {
+                html += `
+                <tr class="tr-empty">
+                    <td colspan="${MAX_COLS}">No photos</td>
                 </tr>`;
                 return;
             }

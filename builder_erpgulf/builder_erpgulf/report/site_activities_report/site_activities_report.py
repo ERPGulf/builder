@@ -190,4 +190,18 @@ def get_report_data(filters):
     if not issues:
         rows.append({"section": "ISSUES_EMPTY"})
 
+    # ── SITE PHOTOS (from Project Progress → site_photos) ──
+    rows.append({"section": "PHOTOS_HEADER"})
+    photos = [p for p in (pp.get("site_photos") or []) if p.image]
+    for idx, p in enumerate(photos, start=1):
+        rows.append({
+            "section": "PHOTO",
+            "no":      idx,
+            "image":   p.image,
+            "area":    p.area or "",
+            "caption": p.caption or "",
+        })
+    if not photos:
+        rows.append({"section": "PHOTOS_EMPTY"})
+
     return rows
