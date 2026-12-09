@@ -77,6 +77,7 @@ def get_project_activities(project=None):
     today_date = getdate(today())
 
 
+
     # ----------------------------------------
     # ✅ GET PROJECT DOC (ALL CHILD TABLES)
     # ----------------------------------------
